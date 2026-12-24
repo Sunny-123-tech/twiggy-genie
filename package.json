@@ -1,0 +1,5 @@
+{
+  "name":"twiggy-genie",
+  "private":true,
+  "scripts":{"dev":"python3 -m scripts.dev"}
+}

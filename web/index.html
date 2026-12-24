@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffdf9">
+<title>Twiggy Genie · Food delivery</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/brand.svg">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header>
+<button class="logo" data-tab="chat"><img src="/brand.svg" alt="" width="38" height="38">twiggy</button>
+<nav><button data-tab="chat" class="active"><i data-icon="stars"></i>Ask Genie</button><button data-tab="explore"><i data-icon="compass"></i>Explore</button><button data-tab="orders"><i data-icon="box"></i>Orders</button></nav>
+<div class="account"><button id="location"><i data-icon="pin"></i><span id="city">Bengaluru</span><i data-icon="down"></i></button><button id="signin">Sign in</button><button id="myCart" aria-label="Open cart"><i data-icon="bag"></i><b id="count">0</b></button></div>
+</header>
+<main>
+<section class="work">
+<div id="chat" class="view">
+<div id="flow">
+<div id="welcome">
+<div class="intro"><div class="eyebrow"><i data-icon="stars"></i> TWIGGY GENIE</div>
+<h1>What are you <em>craving?</em></h1>
+<p>Tell me your mood, budget or delivery time. I’ll find a match.</p></div>
+<div class="sectiontitle"><h2 id="suggestTitle">Picks near you</h2><button data-tab="explore" class="link">See all</button></div>
+<div id="picks" class="cards"></div>
+<div class="chips"><button data-ask="Something spicy under ₹300"><i data-icon="fire"></i>Spicy under ₹300</button><button data-ask="Quick food in 30 minutes"><i data-icon="clock"></i>Within 30 min</button><button data-ask="My usual"><i data-icon="repeat"></i>My usual</button></div>
+</div>
+<div id="messages" aria-live="polite"></div>
+</div>
+<div class="composer">
+<form id="ask"><textarea id="input" rows="1" placeholder="Ask Genie to find a dish or change your order…" aria-label="Message Genie" maxlength="600" required></textarea><button id="mic" type="button" title="Dictate a message" hidden aria-label="Dictate"><i data-icon="mic"></i></button><button id="send" aria-label="Send message"><i data-icon="send"></i></button></form>
+<small><i data-icon="shield"></i> You review every order before it’s placed. Delivery is simulated.</small>
+</div></div>
+<div id="explore" class="view scroll" hidden><h1>Explore <em id="where"></em></h1>
+<form id="find"><input type="search" placeholder="Dish, cuisine or restaurant" aria-label="Search" id="query"><select id="sort" aria-label="Sort by"><option value="rating">Top rated</option><option value="price">Lowest price</option><option value="eta">Fastest</option></select><button class="primary">Search</button></form><div id="results"></div></div>
+<div id="orders" class="view scroll" hidden><h1>Your <em>orders</em></h1><div id="history"></div></div>
+</section>
+<aside id="side">
+<div class="sidehead"><h2><i data-icon="bag"></i>Your cart <span id="qty">0</span></h2><button id="clear" class="link" hidden>Clear</button><button id="closeCart" aria-label="Close cart">×</button></div>
+<div id="basket"></div>
+<div id="prefs"></div>
+</aside>
+</main>
+<dialog id="modal"><div class="top"><h2 id="modalTitle"></h2><button id="close" aria-label="Close">×</button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

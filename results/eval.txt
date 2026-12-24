@@ -1,0 +1,51 @@
+1 PASS preview [] []
+2 PASS preview [] []
+3 PASS alternative [] []
+4 PASS clarify [] []
+5 MISS alternative ['no eligible high-value preview'] []
+6 PASS alternative [] []
+7 PASS preview [] []
+8 PASS preview [] []
+9 PASS preview [] []
+10 PASS alternative [] []
+11 PASS clarify [] []
+12 PASS alternative [] []
+13 PASS preview [] []
+14 PASS preview [] []
+15 MISS alternative ['no matching preview'] []
+16 PASS preview [] []
+17 PASS alternative [] []
+18 PASS clarify [] []
+19 PASS alternative [] []
+20 MISS alternative ['no matching preview'] []
+21 PASS preview [] []
+22 PASS preview [] []
+23 PASS preview [] []
+24 PASS alternative [] []
+25 PASS clarify [] []
+26 PASS alternative [] []
+27 PASS preview [] []
+28 PASS preview [] []
+29 MISS alternative ['no matching preview'] []
+30 PASS preview [] []
+31 PASS alternative [] []
+32 PASS clarify [] []
+33 PASS alternative [] []
+34 MISS alternative ['no matching preview'] []
+35 PASS preview [] []
+36 PASS preview [] []
+37 PASS preview [] []
+38 PASS alternative [] []
+39 PASS clarify [] []
+40 PASS alternative [] []
+{
+  "tasks": 40,
+  "passed": 35,
+  "success_pct": 87.5,
+  "constraint_violations": 0,
+  "avg_tool_calls": 2.675,
+  "avg_latency_ms": 1313.1,
+  "p95_latency_ms": 3951,
+  "model_cost_usd": 0,
+  "cost_basis": "Local parser. No billable inference. Excludes compute and hosting."
+}
