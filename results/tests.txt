@@ -1,0 +1,31 @@
+test_all_seven_allergens (tests.test_commerce.TestCommerce.test_all_seven_allergens) ... ok
+test_cancelled_is_terminal (tests.test_commerce.TestCommerce.test_cancelled_is_terminal) ... ok
+test_cart_cannot_relax_allergy (tests.test_commerce.TestCommerce.test_cart_cannot_relax_allergy) ... ok
+test_closed_and_cross_city (tests.test_commerce.TestCommerce.test_closed_and_cross_city) ... ok
+test_concurrent_replay (tests.test_commerce.TestCommerce.test_concurrent_replay) ... ok
+test_diet_hierarchy (tests.test_commerce.TestCommerce.test_diet_hierarchy) ... ok
+test_expiry (tests.test_commerce.TestCommerce.test_expiry) ... ok
+test_injections_not_returned (tests.test_commerce.TestCommerce.test_injections_not_returned) ... ok
+test_isolation (tests.test_commerce.TestCommerce.test_isolation) ... ok
+test_lifecycle (tests.test_commerce.TestCommerce.test_lifecycle) ... ok
+test_nearby_eta (tests.test_commerce.TestCommerce.test_nearby_eta) ... ok
+test_price_and_availability_rechecked (tests.test_commerce.TestCommerce.test_price_and_availability_rechecked) ... ok
+test_second_yes (tests.test_commerce.TestCommerce.test_second_yes) ... ok
+test_seed_filter (tests.test_commerce.TestCommerce.test_seed_filter) ... ok
+test_stale_after_edit_even_if_undone (tests.test_commerce.TestCommerce.test_stale_after_edit_even_if_undone) ... ok
+test_total_across_lines_and_quantities (tests.test_commerce.TestCommerce.test_total_across_lines_and_quantities) ... ok
+test_ambiguous_quantity_then_dish (tests.test_http.Http.test_ambiguous_quantity_then_dish) ... ok
+test_chat_approval (tests.test_http.Http.test_chat_approval) ... ok
+test_chat_high (tests.test_http.Http.test_chat_high) ... ok
+test_chat_hinglish (tests.test_http.Http.test_chat_hinglish) ... ok
+test_chat_swap (tests.test_http.Http.test_chat_swap) ... ok
+test_group_scope (tests.test_http.Http.test_group_scope) ... ok
+test_missing_token_and_bad_input (tests.test_http.Http.test_missing_token_and_bad_input) ... ok
+test_signup_login_logout (tests.test_http.Http.test_signup_login_logout) ... ok
+test_specific_alternative_has_two_separate_steps (tests.test_http.Http.test_specific_alternative_has_two_separate_steps) ... ok
+test_sse_final_event (tests.test_http.Http.test_sse_final_event) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 14.044s
+
+OK

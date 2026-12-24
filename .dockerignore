@@ -1,0 +1,10 @@
+*
+!requirements.txt
+!web
+!web/**
+!data
+!data/**
+!twiggy
+!twiggy/**
+**/__pycache__
+**/*.pyc

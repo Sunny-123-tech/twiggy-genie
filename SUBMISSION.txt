@@ -1,0 +1,3 @@
+Twiggy Genie finds food across six cities, checks diet, allergens, budget and ETA, then asks before placing a simulated order.
+FastAPI and SQLite power 13 typed MCP tools shared by external assistants and a streaming web chat with live tracking, Hinglish and group carts.
+Next I’d improve substitution matching for unavailable meals and move to PostgreSQL for multi-instance deployment.

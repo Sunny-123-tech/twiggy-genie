@@ -29,21 +29,21 @@ def secret():
     return secrets.token_urlsafe(32)
 
 @contextmanager
-def connect(write=False):
+def connect(write=False, *, transaction=True):
     c = sqlite3.connect(DB, timeout=10)
     c.row_factory = sqlite3.Row
     c.execute("PRAGMA foreign_keys=ON")
     try:
         with c:
-            if write:
-                c.execute("BEGIN IMMEDIATE")
+            if transaction:
+                c.execute("BEGIN IMMEDIATE" if write else "BEGIN")
             yield c
     finally:
         c.close()
 
 def init():
     DB.parent.mkdir(exist_ok=True, parents=True)
-    with connect() as c:
+    with connect(transaction=False) as c:
         c.execute("PRAGMA journal_mode=WAL")
         c.executescript((ROOT/"twiggy/schema.sql").read_text())
         c.execute("BEGIN IMMEDIATE")
@@ -85,6 +85,9 @@ def account(profile=None, login=None):
             except sqlite3.IntegrityError:
                 raise Problem("EMAIL_USED","Email already registered.")
         c.execute("DELETE FROM sessions WHERE expires<=?",(now(),))
+        c.execute("DELETE FROM previews WHERE expires<=?",(now(),))
+        c.execute("DELETE FROM pending WHERE uid NOT IN (SELECT uid FROM previews)")
+        c.execute("DELETE FROM invites WHERE expires<=?",(now(),))
         c.execute("INSERT INTO sessions VALUES(?,?,?)",(digest(token),uid,now()+86400))
     return {"token":token}
 

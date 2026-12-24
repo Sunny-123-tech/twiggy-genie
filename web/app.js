@@ -97,15 +97,17 @@ async function picks(){
  const {restaurants}=await post("restaurants/search",{limit:25});
  const order=hr<11&&hr>=6?[0,6,4,8]:hr>=16&&hr<19?[4,5,0,3]:[1,2,0,3,4,6,7,8,5];
  const seen=new Set(),options=[];
+ const fit=([r,d,i])=>Number([/dosa/i,/biryani/i,/paneer/i,/noodles/i,/puri/i,/jamun/i,/salad/i,/fish/i,/rice|dal/i][i].test(d.name));
  for(const r of restaurants)for(const d of r.matching_dishes)options.push([r,d,photoIndex(d,r.cuisine)]);
- options.sort((a,b)=>(order.indexOf(a[2])<0?20:order.indexOf(a[2]))-(order.indexOf(b[2])<0?20:order.indexOf(b[2]))||b[1].rating-a[1].rating);
+ options.sort((a,b)=>(order.indexOf(a[2])<0?20:order.indexOf(a[2]))-(order.indexOf(b[2])<0?20:order.indexOf(b[2]))||fit(b)-fit(a)||b[1].rating-a[1].rating);
  const chosen=options.filter(([r,d,i])=>!seen.has(i)&&seen.add(i)).slice(0,3);
  $("picks").innerHTML=chosen.map(([r,d])=>`<article class="card">${photo(d,r.cuisine,'<span class="star"><b>★</b> '+d.rating+'</span>')}<div class="cardbody"><h3 title="${esc(d.name)}">${esc(d.name.split(" (")[0])}</h3><p class="truncate">${esc(r.name)} · ${d.eta_minutes} min</p><div class="row"><span class="amount">₹${d.price}</span>${addButton(d)}</div></div></article>`).join("")||"<p>No matches under these limits.</p>";
 }
 const empty=`<div class="empty"><svg viewBox="0 0 150 128" fill="none" aria-hidden="true"><path d="M15 71Q10 53 37 35T95 15Q128 13 138 50T127 99Q117 116 69 112T15 71" fill="#fff2e9"/><ellipse cx="75" cy="108" rx="42" ry="5" fill="#f3dacc"/><g stroke="#ca5226" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M41 59L48 99Q49 104 55 104H97Q102 104 103 99L110 59" fill="#ffceaa"/><rect x="35" y="50" width="81" height="13" rx="6" fill="#fff8ed"/><path d="M54 53L66 32M96 53L85 32M61 75L63 92M75 75V92M89 75L87 92"/></g><path fill="#f96b35" d="M118 16Q119 26 128 27Q119 29 118 38Q116 29 108 27Q117 26 118 16M29 29Q30 35 36 36Q30 37 29 43Q28 37 22 36Q28 35 29 29"/></svg><h3>Your cart is empty</h3><p>Ask Genie for a recommendation or pick a dish to get started.</p></div>`;
 async function refresh(){
  const latest=await api("cart");
- if(cart&&cart.revision===latest.revision)return;
+ if(cart&&cart.revision>=latest.revision)return;
+ if(cart&&!busy)document.querySelectorAll(".chatbuttons").forEach(x=>x.remove());
  cart=latest;
  const count=cart.items.reduce((n,d)=>n+d.quantity,0);
  $("qty").textContent=$("count").textContent=count;
@@ -136,7 +138,7 @@ async function explore(){
  $("results").innerHTML=res.restaurants.map(r=>`<div class="browse"><div class="row"><h2>${esc(r.name)}</h2><span>★ ${r.rating}</span></div><p>${esc(r.cuisine)} · ${r.distance_km} km</p>${r.matching_dishes.slice(0,2).map(d=>item(d,r.cuisine,addButton(d))).join("")}<button class="link" data-menu="${r.id}">Full menu</button></div>`).join("")||"<p>No matching open kitchens. Try a different search.</p>";
 }
 
-async function ask(message){
+async function ask(message,label){
  if(!message.trim()||busy)return;
  busy=true;
  $("send").disabled=true;
@@ -144,7 +146,7 @@ async function ask(message){
  $("input").value="";$("welcome").hidden=true;
  document.querySelectorAll(".turn .actions.chatbuttons").forEach(x=>x.remove());
  const turn=document.createElement("div");turn.className="turn";
- turn.innerHTML=`<div class="user">${esc(message)}</div><div class="bot"><img src="/brand.svg" alt="Genie"><div class="speech"><details class="trace"><summary>Thinking…</summary><pre></pre></details><div class="snapshot"></div><div class="say"></div><div class="actions chatbuttons"></div></div></div>`;
+ turn.innerHTML=`<div class="user">${esc(label||message)}</div><div class="bot"><img src="/brand.svg" alt="Genie"><div class="speech"><details class="trace"><summary>Thinking…</summary><pre></pre></details><div class="snapshot"></div><div class="say"></div><div class="actions chatbuttons"></div></div></div>`;
  $("messages").append(turn);
  const el=q=>turn.querySelector(q);
  let calls=[];
@@ -225,7 +227,7 @@ document.addEventListener("click",async e=>{
  const btn=e.target.closest("button");if(!btn)return;
  const d=btn.dataset;
  if(d.tab)tab(d.tab);
- if(d.ask)await ask(d.ask);
+ if(d.ask)await ask(d.ask,btn.getAttribute("aria-label"));
  if(d.edit!==undefined)profileForm();
  if(d.menu)await showMenu("restaurants/"+d.menu+"/menu",false);
  if(d.share!==undefined)await share();

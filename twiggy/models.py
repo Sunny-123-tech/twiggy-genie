@@ -50,6 +50,7 @@ class Profile(Model):
         return self
 
 class Login(Model):
+    model_config = ConfigDict(str_strip_whitespace=False)
     email: Annotated[str, Field(pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$",max_length=200)]
     password: Annotated[str, Field(min_length=10,max_length=128)]
 

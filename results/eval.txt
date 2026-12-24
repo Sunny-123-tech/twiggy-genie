@@ -44,8 +44,8 @@
   "success_pct": 87.5,
   "constraint_violations": 0,
   "avg_tool_calls": 2.675,
-  "avg_latency_ms": 1313.1,
-  "p95_latency_ms": 3951,
+  "avg_latency_ms": 1011.4,
+  "p95_latency_ms": 1798,
   "model_cost_usd": 0,
   "cost_basis": "Local parser. No billable inference. Excludes compute and hosting."
 }

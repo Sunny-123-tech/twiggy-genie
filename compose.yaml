@@ -1,0 +1,10 @@
+services:
+  twiggy:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - twiggy-data:/app/var
+    restart: unless-stopped
+volumes:
+  twiggy-data:

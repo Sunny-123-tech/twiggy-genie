@@ -5,8 +5,8 @@
     "success_pct": 87.5,
     "constraint_violations": 0,
     "avg_tool_calls": 2.675,
-    "avg_latency_ms": 1313.1,
-    "p95_latency_ms": 3951,
+    "avg_latency_ms": 1011.4,
+    "p95_latency_ms": 1798,
     "model_cost_usd": 0,
     "cost_basis": "Local parser. No billable inference. Excludes compute and hosting."
   },
@@ -23,7 +23,7 @@
         "preview_order",
         "place_order"
       ],
-      "latency_ms": 1148,
+      "latency_ms": 1089,
       "total": 272,
       "reply": "1 × Mysore Masala Dosa (Regular) · Sweet Corner 85 · ₹272 · 18 min · Bengaluru centre. Place this order? Reply yes or no."
     },
@@ -39,7 +39,7 @@
         "preview_order",
         "place_order"
       ],
-      "latency_ms": 1264,
+      "latency_ms": 1320,
       "total": 270,
       "reply": "1 × Sprouts Chaat (Special) · Dragon Point 62 · ₹270 · 17 min · Mumbai centre. Place this order? Reply yes or no."
     },
@@ -53,7 +53,7 @@
         "search_restaurants",
         "search_restaurants"
       ],
-      "latency_ms": 675,
+      "latency_ms": 1813,
       "total": 0,
       "reply": "No exact match at an open kitchen within your limits. Would you like to preview 1 × Idli Sambar from Biryani Co 42 for ₹184 instead?"
     },
@@ -64,7 +64,7 @@
       "failures": [],
       "violations": [],
       "tools": [],
-      "latency_ms": 175,
+      "latency_ms": 185,
       "total": 0,
       "reply": "What dish, cuisine or budget would you prefer?"
     },
@@ -80,7 +80,7 @@
         "search_restaurants",
         "search_restaurants"
       ],
-      "latency_ms": 450,
+      "latency_ms": 1298,
       "total": 0,
       "reply": "Nothing matches your quantity and limits. Would you like to try fewer portions or another dish?"
     },
@@ -94,7 +94,7 @@
         "search_restaurants",
         "search_restaurants"
       ],
-      "latency_ms": 669,
+      "latency_ms": 926,
       "total": 0,
       "reply": "No exact match at an open kitchen within your limits. Would you like to preview 1 × Pani Puri (Regular) from Urban Junction 109 for ₹92 instead?"
     },
@@ -110,7 +110,7 @@
         "preview_order",
         "place_order"
       ],
-      "latency_ms": 1944,
+      "latency_ms": 1076,
       "total": 92,
       "reply": "1 × Dabeli (Large) · Urban Junction 109 · ₹92 · 18 min · Bengaluru centre. Place this order? Reply yes or no."
     },
@@ -126,7 +126,7 @@
         "preview_order",
         "place_order"
       ],
-      "latency_ms": 889,
+      "latency_ms": 1281,
       "total": 572,
       "reply": "2 × Hyderabadi Chicken Biryani (Regular) · Tiffin Co 116 · ₹572 · 44 min · Mumbai centre. Place this order? Reply yes or no."
     },
@@ -142,7 +142,7 @@
         "preview_order",
         "place_order"
       ],
-      "latency_ms": 1021,
+      "latency_ms": 1520,
       "total": 270,
       "reply": "1 × Millet Khichdi (Special) · Tadka Co 57 · ₹270 · 27 min · Delhi centre. Place this order? Reply yes or no."
     },
@@ -156,7 +156,7 @@
         "search_restaurants",
         "search_restaurants"
       ],
-      "latency_ms": 577,
+      "latency_ms": 751,
       "total": 0,
       "reply": "No exact match at an open kitchen within your limits. Would you like to preview 1 × Mysore Masala Dosa from Chaat Darbar 34 for ₹184 instead?"
     },
@@ -169,7 +169,7 @@
       "tools": [
         "view_cart"
       ],
-      "latency_ms": 416,
+      "latency_ms": 374,
       "total": 0,
       "reply": "Which dish should I use for that request?"
     },
@@ -183,7 +183,7 @@
         "search_restaurants",
         "search_restaurants"
       ],
-      "latency_ms": 578,
+      "latency_ms": 736,
       "total": 0,
       "reply": "No exact match at an open kitchen within your limits. Would you like to preview 1 × Idli Sambar from Biryani Co 42 for ₹184 instead?"
     },
@@ -199,7 +199,7 @@
         "preview_order",
         "place_order"
       ],
-      "latency_ms": 1095,
+      "latency_ms": 1486,
       "total": 148,
       "reply": "1 × Gulab Jamun (Regular) · Dosa Junction 7 · ₹148 · 22 min · Bengaluru centre. Place this order? Reply yes or no."
     },
@@ -215,7 +215,7 @@
         "preview_order",
         "place_order"
       ],
-      "latency_ms": 1043,
+      "latency_ms": 1420,
       "total": 184,
       "reply": "1 × Veg Dum Biryani (Combo) · Masala Cafe 68 · ₹184 · 39 min · Mumbai centre. Place this order? Reply yes or no."
     },
@@ -231,7 +231,7 @@
         "search_restaurants",
         "search_restaurants"
       ],
-      "latency_ms": 550,
+      "latency_ms": 704,
       "total": 0,
       "reply": "No exact match at an open kitchen within your limits. Would you like to preview 2 × Chicken Kathi Roll (Large) from Dosa Cafe 21 for ₹184 instead?"
     },
@@ -247,7 +247,7 @@
         "preview_order",
         "place_order"
       ],
-      "latency_ms": 1312,
+      "latency_ms": 1188,
       "total": 322,
       "reply": "1 × Millet Khichdi · Spice House 94 · ₹322 · 37 min · Hyderabad centre. Place this order? Reply yes or no."
     },
@@ -261,7 +261,7 @@
         "search_restaurants",
         "search_restaurants"
       ],
-      "latency_ms": 834,
+      "latency_ms": 661,
       "total": 0,
       "reply": "No exact match at an open kitchen within your limits. Would you like to preview 1 × Vada Pav from Dosa Darbar 101 for ₹92 instead?"
     },
@@ -274,7 +274,7 @@
       "tools": [
         "view_cart"
       ],
-      "latency_ms": 442,
+      "latency_ms": 568,
       "total": 0,
       "reply": "Which dish should I use for that request?"
     },
@@ -288,7 +288,7 @@
         "search_restaurants",
         "search_restaurants"
       ],
-      "latency_ms": 1308,
+      "latency_ms": 734,
       "total": 0,
       "reply": "No exact match at an open kitchen within your limits. Would you like to preview 1 × Bhel Puri from Urban Junction 109 for ₹92 instead?"
     },
@@ -304,7 +304,7 @@
         "search_restaurants",
         "search_restaurants"
       ],
-      "latency_ms": 1891,
+      "latency_ms": 697,
       "total": 0,
       "reply": "No exact match at an open kitchen within your limits. Would you like to preview 1 × Bhel Puri from Dosa Cafe 8 for ₹114 instead?"
     },
@@ -320,7 +320,7 @@
         "preview_order",
         "place_order"
       ],
-      "latency_ms": 1347,
+      "latency_ms": 1467,
       "total": 143,
       "reply": "1 × Pani Puri · Dragon Kitchen 69 · ₹143 · 19 min · Delhi centre. Place this order? Reply yes or no."
     },
@@ -336,7 +336,7 @@
         "preview_order",
         "place_order"
       ],
-      "latency_ms": 3287,
+      "latency_ms": 1250,
       "total": 818,
       "reply": "2 × Hyderabadi Chicken Biryani (Combo) · Urban Express 28 · ₹818 · 52 min · Hyderabad centre. Place this order? Reply yes or no."
     },
@@ -352,7 +352,7 @@
         "preview_order",
         "place_order"
       ],
-      "latency_ms": 3941,
+      "latency_ms": 1797,
       "total": 286,
       "reply": "1 × Idli Sambar (Regular) · Tadka Junction 29 · ₹286 · 21 min · Pune centre. Place this order? Reply yes or no."
     },
@@ -366,7 +366,7 @@
         "search_restaurants",
         "search_restaurants"
       ],
-      "latency_ms": 1061,
+      "latency_ms": 836,
       "total": 0,
       "reply": "No exact match at an open kitchen within your limits. Would you like to preview 1 × Idli Sambar from Biryani Co 42 for ₹184 instead?"
     },
@@ -379,7 +379,7 @@
       "tools": [
         "view_cart"
       ],
-      "latency_ms": 1117,
+      "latency_ms": 506,
       "total": 0,
       "reply": "Which dish should I use for that request?"
     },
@@ -393,7 +393,7 @@
         "search_restaurants",
         "search_restaurants"
       ],
-      "latency_ms": 5903,
+      "latency_ms": 787,
       "total": 0,
       "reply": "No exact match at an open kitchen within your limits. Would you like to preview 1 × Bhel Puri from Dosa Cafe 8 for ₹114 instead?"
     },
@@ -409,7 +409,7 @@
         "preview_order",
         "place_order"
       ],
-      "latency_ms": 1920,
+      "latency_ms": 1134,
       "total": 126,
       "reply": "1 × Gulab Jamun (Large) · Sweet Co 111 · ₹126 · 35 min · Delhi centre. Place this order? Reply yes or no."
     },
@@ -425,7 +425,7 @@
         "preview_order",
         "place_order"
       ],
-      "latency_ms": 4148,
+      "latency_ms": 1606,
       "total": 286,
       "reply": "1 × Veg Dum Biryani (Combo) · Masala Point 100 · ₹286 · 23 min · Hyderabad centre. Place this order? Reply yes or no."
     },
@@ -441,7 +441,7 @@
         "search_restaurants",
         "search_restaurants"
       ],
-      "latency_ms": 626,
+      "latency_ms": 678,
       "total": 0,
       "reply": "No exact match at an open kitchen within your limits. Would you like to preview 2 × Chicken Kathi Roll from Dosa Darbar 101 for ₹184 instead?"
     },
@@ -457,7 +457,7 @@
         "preview_order",
         "place_order"
       ],
-      "latency_ms": 857,
+      "latency_ms": 1387,
       "total": 338,
       "reply": "1 × Sprouts Chaat (Large) · Green Express 30 · ₹338 · 30 min · Chennai centre. Place this order? Reply yes or no."
     },
@@ -471,7 +471,7 @@
         "search_restaurants",
         "search_restaurants"
       ],
-      "latency_ms": 464,
+      "latency_ms": 901,
       "total": 0,
       "reply": "No exact match at an open kitchen within your limits. Would you like to preview 1 × Bhel Puri from Urban Junction 109 for ₹92 instead?"
     },
@@ -484,7 +484,7 @@
       "tools": [
         "view_cart"
       ],
-      "latency_ms": 417,
+      "latency_ms": 553,
       "total": 0,
       "reply": "Which dish should I use for that request?"
     },
@@ -498,7 +498,7 @@
         "search_restaurants",
         "search_restaurants"
       ],
-      "latency_ms": 893,
+      "latency_ms": 761,
       "total": 0,
       "reply": "No exact match at an open kitchen within your limits. Would you like to preview 1 × Vada Pav from Dosa Cafe 21 for ₹92 instead?"
     },
@@ -514,7 +514,7 @@
         "search_restaurants",
         "search_restaurants"
       ],
-      "latency_ms": 1186,
+      "latency_ms": 397,
       "total": 0,
       "reply": "Nothing matches your quantity and limits. Would you like to try fewer portions or another dish?"
     },
@@ -530,7 +530,7 @@
         "preview_order",
         "place_order"
       ],
-      "latency_ms": 2765,
+      "latency_ms": 1006,
       "total": 92,
       "reply": "1 × Vada Pav · Dosa Darbar 101 · ₹92 · 51 min · Pune centre. Place this order? Reply yes or no."
     },
@@ -546,7 +546,7 @@
         "preview_order",
         "place_order"
       ],
-      "latency_ms": 2047,
+      "latency_ms": 1096,
       "total": 456,
       "reply": "2 × Hyderabadi Chicken Biryani (Combo) · Sweet Kitchen 36 · ₹456 · 48 min · Chennai centre. Place this order? Reply yes or no."
     },
@@ -562,7 +562,7 @@
         "preview_order",
         "place_order"
       ],
-      "latency_ms": 1012,
+      "latency_ms": 2100,
       "total": 124,
       "reply": "1 × Rasmalai (Large) · Biryani Express 31 · ₹124 · 33 min · Bengaluru centre. Place this order? Reply yes or no."
     },
@@ -576,7 +576,7 @@
         "search_restaurants",
         "search_restaurants"
       ],
-      "latency_ms": 456,
+      "latency_ms": 981,
       "total": 0,
       "reply": "No exact match at an open kitchen within your limits. Would you like to preview 1 × Bhel Puri from Dosa Cafe 8 for ₹114 instead?"
     },
@@ -589,7 +589,7 @@
       "tools": [
         "view_cart"
       ],
-      "latency_ms": 304,
+      "latency_ms": 555,
       "total": 0,
       "reply": "Which dish should I use for that request?"
     },
@@ -603,7 +603,7 @@
         "search_restaurants",
         "search_restaurants"
       ],
-      "latency_ms": 491,
+      "latency_ms": 831,
       "total": 0,
       "reply": "No exact match at an open kitchen within your limits. Would you like to preview 1 × Mysore Masala Dosa from Chaat Darbar 34 for ₹184 instead?"
     }

@@ -263,7 +263,7 @@ def dispatch(c,uid,name,a):
 def run(uid,name,args):
     incoming,outgoing,_ = TOOLS[name]
     a = incoming.model_validate(args)
-    with db.connect(True) as c:
+    with db.connect(name not in READ) as c:
         result = dispatch(c,uid,name,a)
         if not isinstance(result,Problem):
             return outgoing.model_validate(result).model_dump()

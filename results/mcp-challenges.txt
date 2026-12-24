@@ -1,0 +1,16 @@
+01 PASS peanut
+02 PASS shellfish
+03 PASS egg restriction
+04 PASS veg blocks meat
+05 PASS eggetarian blocks chicken
+06 PASS Jain flag is required
+07 PASS closed restaurant
+08 PASS unit exceeds default budget
+09 PASS whole-cart rollback
+10 PASS missing and invalid confirmation
+11 PASS cross-user confirmation
+12 PASS edited cart
+13 PASS two-stage high-value placement
+14 PASS single use
+15 PASS three injected instruction types omitted
+15/15 passed. Local regression cases only.

@@ -1,0 +1,27 @@
+name: Verify Twiggy
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: node --check web/app.js
+      - run: python -m unittest discover -v
+      - run: bash scripts/localcheck.sh python -m scripts.mcp_smoke
+      - run: bash scripts/localcheck.sh python -m scripts.mcp_challenges
+      - run: bash scripts/localcheck.sh python -m scripts.evaluate --local-parser --out /tmp/eval.json
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: bash scripts/localcheck.sh python -m scripts.browser_check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: twiggy-eval
+          path: /tmp/eval.json

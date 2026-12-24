@@ -82,3 +82,23 @@ class Http(unittest.TestCase):
         self.assertEqual(self.ask("yes"),"second")
         self.assertFalse(self.c.get("/api/orders").json()["orders"])
         self.assertEqual(self.ask("yes"),"placed")
+    def test_specific_alternative_has_two_separate_steps(self):
+        self.c.put("/api/profile",json=dict(city="Delhi",diet="nonveg",allergens=[]))
+        self.assertEqual(self.ask("chicken biryani for two"),"alternative")
+        self.assertFalse(self.c.get("/api/cart").json()["items"])
+        self.assertEqual(self.ask("yes"),"preview")
+        self.assertFalse(self.c.get("/api/orders").json()["orders"])
+        self.assertEqual(self.c.get("/api/cart").json()["items"][0]["quantity"],2)
+    def test_sse_final_event(self):
+        from unittest.mock import patch
+        self.c.post("/api/cart/add",json={"dish_id":"D0001"})
+        proof=self.c.post("/api/orders/preview",json={}).json()["confirmation_id"]
+        order=self.c.post("/api/orders",json=dict(confirmation_id=proof)).json()
+        with patch.object(db,"now",return_value=order["created_at"]+3000):
+            r=self.c.get("/api/orders/"+order["order_id"]+"/events")
+            self.assertIn("text/event-stream",r.headers["content-type"])
+            self.assertIn("DELIVERED",r.text)
+    def test_ambiguous_quantity_then_dish(self):
+        self.assertEqual(self.ask("make it two"),"clarify")
+        self.assertEqual(self.ask("masala dosa"),"preview")
+        self.assertEqual(self.c.get("/api/cart").json()["items"][0]["quantity"],2)
