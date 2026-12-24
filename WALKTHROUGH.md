@@ -25,7 +25,7 @@ A concrete dish or measurable constraint starts a search. “Something nice” n
 
 **Which evaluation failed, and what changed?**
 
-Intent 15 requested chicken biryani for two in Delhi. The supplied open Delhi menus contain none. The first run asked a generic question. The revised flow performs a second search, proposes two portions of chicken kathi roll for ₹184 and waits. A yes prepares that substitute's preview, then another yes is needed to order. The exact-dish task remains a miss. Compare the two JSON files in results and the alternative-consent regression test.
+Intent 15 requested chicken biryani for two in Delhi. The supplied open Delhi menus contain none. The first run asked a generic question. The revised flow performs a second search, proposes two portions of chicken kathi roll for ₹184 and waits. A yes prepares that substitute's preview, then another yes is needed to order. The exact-dish task remains a miss. The follow-up review also fixed a bug where choosing a different dish could lose the second portion. Compare results/before-update.json and results/eval.json, and show the regression tests for alternative consent and serving count.
 
 **How did you test the ₹2,000 rule if the dataset case fails?**
 

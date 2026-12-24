@@ -66,6 +66,7 @@ class Rules(Model):
 class Search(Rules):
     city: City | None = None
     query: str = Field("",max_length=100,description="Dish, restaurant or cuisine keyword.")
+    dish_only: bool = Field(False, description="Match the query against dish names only.")
     cuisine: Short | None = None
     restaurant_id: RestID | None = None
     veg: bool | None = None
@@ -139,9 +140,19 @@ class Hit(Restaurant):
     eta_minutes: int
     min_price: Money
 
+class NoMatches(Model):
+    """Explain an empty search without surfacing blocked menu entries."""
+    city: City
+    listed_at_open_kitchen: bool
+    max_total: Money | None
+    minimum_total: Money | None = Field(
+        description="Cheapest requested quantity after all filters except max_total, if any."
+    )
+
 class Results(Model):
     restaurants: list[Hit]
     matches: int
+    unavailable: NoMatches | None = None
 
 class MenuOut(Model):
     restaurant: Restaurant

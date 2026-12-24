@@ -102,3 +102,71 @@ class Http(unittest.TestCase):
         self.assertEqual(self.ask("make it two"),"clarify")
         self.assertEqual(self.ask("masala dosa"),"preview")
         self.assertEqual(self.c.get("/api/cart").json()["items"][0]["quantity"],2)
+
+    def test_missing_dessert_keeps_limit_on_next_dish(self):
+        self.c.put("/api/profile",json=dict(city="Hyderabad",diet="veg",allergens=["tree_nut"]))
+        self.assertEqual(self.ask("a dessert under 150"),"alternative")
+        self.assertEqual(self.ask("idli"),"alternative")
+        self.assertFalse(self.c.get("/api/cart").json()["items"])
+
+    def test_unavailable_dish_keeps_serving_count_on_replacement(self):
+        self.c.put("/api/profile",json=dict(city="Pune",diet="nonveg",allergens=[]))
+        self.assertEqual(self.ask("chicken biryani for two"),"alternative")
+        self.assertEqual(self.ask("butter chicken"),"preview")
+        self.assertEqual(self.c.get("/api/cart").json()["items"][0]["quantity"],2)
+        self.assertFalse(self.c.get("/api/orders").json()["orders"])
+
+    def test_ambiguous_reply_cannot_accept_stale_offer(self):
+        self.c.put("/api/profile",json=dict(city="Delhi",diet="nonveg",allergens=[]))
+        self.assertEqual(self.ask("chicken biryani for two"),"alternative")
+        self.assertEqual(self.ask("something nice"),"clarify")
+        self.assertEqual(self.ask("yes"),"clarify")
+        self.assertFalse(self.c.get("/api/cart").json()["items"])
+
+    def test_missing_single_serving_explains_minimum(self):
+        self.c.put("/api/profile",json=dict(city="Hyderabad",diet="veg",allergens=["tree_nut"]))
+        events=chat(self.c,"a dessert under 150")
+        message="".join(x["text"] for e,x in events if e=="delta")
+        self.assertIn("Hyderabad",message)
+        self.assertIn("₹184",message)
+        self.assertNotIn("fewer",message)
+        self.assertFalse(self.c.get("/api/orders").json()["orders"])
+
+    def test_impossible_office_order_protects_cap(self):
+        self.c.put("/api/profile",json=dict(city="Pune",diet="veg",allergens=[],budget=400))
+        events=chat(self.c,"order 10 paneer biryanis for the office")
+        message="".join(x["text"] for e,x in events if e=="delta")
+        self.assertIn("Pune",message)
+        self.assertIn("₹400",message)
+        self.assertIn("₹920",message)
+        self.assertFalse(self.c.get("/api/cart").json()["items"])
+        self.assertFalse(self.c.get("/api/orders").json()["orders"])
+
+    def test_expired_suggestion_cannot_be_accepted(self):
+        from unittest.mock import patch
+        self.c.put("/api/profile",json=dict(city="Mumbai",diet="veg",allergens=["tree_nut"]))
+        self.assertEqual(self.ask("a dessert under 150"),"alternative")
+        with patch.object(db,"now",return_value=db.now()+305):
+            self.assertEqual(self.ask("yes"),"clarify")
+        self.assertFalse(self.c.get("/api/cart").json()["items"])
+
+    def test_biryani_and_dessert_positive_controls(self):
+        for city,diet,text,quantity,match in [
+            ("Mumbai","nonveg","chicken biryani for two",2,"Chicken Biryani"),
+            ("Chennai","veg","order 10 paneer biryanis for the office",10,"Paneer Biryani"),
+            ("Delhi","veg","a dessert under 150",1,"")]:
+            with self.subTest(city=city):
+                allergies=["tree_nut"] if city=="Delhi" else []
+                self.c.put("/api/profile",json=dict(city=city,diet=diet,allergens=allergies)).raise_for_status()
+                self.assertEqual(self.ask(text),"preview")
+                cart=self.c.get("/api/cart").json()
+                self.assertIn(match,cart["items"][0]["name"])
+                self.assertEqual(cart["items"][0]["quantity"],quantity)
+                if city=="Delhi":
+                    self.assertEqual(cart["restaurant"]["cuisine"],"Desserts")
+                    self.assertLess(cart["total"],150)
+                    self.assertNotIn("tree_nut",cart["items"][0]["allergens"])
+                if city=="Chennai":
+                    self.assertGreater(cart["total"],2000)
+                    self.assertEqual(self.ask("yes"),"second")
+                self.assertFalse(self.c.get("/api/orders").json()["orders"])

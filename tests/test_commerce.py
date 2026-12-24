@@ -147,3 +147,22 @@ class TestCommerce(unittest.TestCase):
         self.runtool("cancel_order",order_id=order["order_id"])
         with patch.object(db,"now",return_value=db.now()+1000):
             self.assertEqual(self.runtool("track_order",order_id=order["order_id"])["status"],"CANCELLED")
+
+    def test_search_distinguishes_absent_from_budget_filtered(self):
+        self.u=self.fresh("veg","Pune",budget=400)
+        absent=self.runtool("search_restaurants",query="paneer biryani",dish_only=True,quantity=10)
+        self.assertFalse(absent["unavailable"]["listed_at_open_kitchen"])
+        self.assertIsNone(absent["unavailable"]["minimum_total"])
+        expensive=self.runtool("search_restaurants",quantity=10)
+        self.assertEqual(expensive["restaurants"],[])
+        self.assertEqual(expensive["unavailable"]["minimum_total"],920)
+        self.assertEqual(expensive["unavailable"]["max_total"],400)
+        self.assertFalse(self.runtool("view_cart")["items"])
+
+    def test_price_floor_never_includes_allergen_or_diet_conflict(self):
+        self.u=self.fresh("veg","Delhi",allergens=["dairy"],budget=20)
+        for query in ("butter chicken","paneer butter masala"):
+            result=self.runtool("search_restaurants",query=query,dish_only=True)
+            self.assertTrue(result["unavailable"]["listed_at_open_kitchen"])
+            self.assertIsNone(result["unavailable"]["minimum_total"])
+            self.assertFalse(result["restaurants"])

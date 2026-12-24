@@ -81,11 +81,15 @@ def search(c,p,a,rules):
     if a.city and a.city!=p.city:
         raise Problem("CITY","Change your profile to search a different delivery city.",422)
     hits = []
+    listed = False
+    minimum = None
+    # Only the aggregate floor may ignore price. All returned items use the full policy.
+    diagnostic_rules = rules.model_copy(update={"max_total": None})
     terms = re.findall(r"\w+",a.query.lower())
     def rank(d):
         return {"rating":-d["rating"],"price":d["price"],"spice":-d["spice_level"],
                 "eta":d["eta_minutes"]}[a.sort_by], d["price"], d["id"]
-    for row in c.execute("SELECT * FROM restaurants WHERE city=? AND is_open=1 AND rating>=?",(p.city,a.min_rating)):
+    for row in c.execute("SELECT * FROM restaurants WHERE city=? AND is_open=1",(p.city,)):
         r = restaurant(p,row)
         if a.restaurant_id and a.restaurant_id!=r["id"]:
             continue
@@ -93,9 +97,17 @@ def search(c,p,a,rules):
             continue
         dishes = []
         for raw in c.execute("SELECT * FROM dishes WHERE restaurant_id=?",(r["id"],)):
-            d = describe(raw,r,rules,a.quantity)
-            if not d["safe_for_you"] or not a.min_spice<=d["spice_level"]<=a.max_spice:
+            if a.dish_only:
+                if a.query.casefold() not in raw["name"].casefold():
+                    continue
+            elif terms:
+                labels = (raw["name"], r["name"], r["cuisine"], raw["id"], r["id"])
+                if not any(all(t in label.lower() for t in terms) for label in labels):
+                    continue
+            listed = True
+            if r["rating"] < a.min_rating or not a.min_spice <= raw["spice_level"] <= a.max_spice:
                 continue
+            d = describe(raw,r,rules,a.quantity)
             if a.veg is not None and (d["veg_type"]=="veg")!=a.veg:
                 continue
             if a.veg_type and a.veg_type!=d["veg_type"]:
@@ -104,7 +116,11 @@ def search(c,p,a,rules):
                 continue
             if a.max_price is not None and d["price"]>a.max_price or d["price"]<(a.min_price or 0) or d["rating"]<a.min_dish_rating:
                 continue
-            if terms and not any(all(t in label.lower() for t in terms) for label in [d["name"],r["name"],r["cuisine"],d["id"],r["id"]]):
+            if not d["safe_for_you"]:
+                total = d["price"] * a.quantity
+                if (rules.max_total is not None and total > rules.max_total
+                        and describe(raw, r, diagnostic_rules, a.quantity)["safe_for_you"]):
+                    minimum = smallest(minimum, total)
                 continue
             dishes.append(d)
         if dishes:
@@ -112,7 +128,11 @@ def search(c,p,a,rules):
             hits.append(dict(**r,matching_dishes=dishes[:5],eta_minutes=min(x["eta_minutes"] for x in dishes),
                              min_price=min(x["price"] for x in dishes)))
     hits.sort(key=lambda r:(rank(r["matching_dishes"][0]),-r["rating"]))
-    return dict(restaurants=hits[:a.limit],matches=len(hits))
+    unavailable = None
+    if not hits:
+        unavailable = dict(city=p.city, listed_at_open_kitchen=listed,
+                           max_total=rules.max_total, minimum_total=minimum)
+    return dict(restaurants=hits[:a.limit],matches=len(hits),unavailable=unavailable)
 
 def cart(c,uid,p):
     row = c.execute("SELECT revision,limits FROM users WHERE id=?",(uid,)).fetchone()

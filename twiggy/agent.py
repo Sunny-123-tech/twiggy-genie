@@ -82,12 +82,63 @@ class Agent:
         self.memory({})
         return "placed",f"Order {order['order_id']} placed for ₹{order['total']}. I’ll keep you updated here."
 
+    async def unavailable(self, args, quantity, rules, result):
+        """A missing meal and a budget conflict can both be true."""
+        detail = result.get("unavailable") or {}
+        subject = args.get("query") or args.get("cuisine") or args.get("restaurant_id")
+        if subject and detail and not detail["listed_at_open_kitchen"]:
+            if args.get("restaurant_id"):
+                reason = f"The selected kitchen has no open menu matching {subject} in {detail['city']}."
+            else:
+                reason = f"No open kitchen in {detail['city']} lists {subject}."
+        else:
+            reason = "No exact match meets your restrictions."
+
+        # Forget the old offer after any intervening message. Retain the remaining
+        # constraints for a new dish even when no substitute is available.
+        context = {"limits": rules, "quantity": quantity}
+        fallback = {k:v for k,v in args.items() if k not in ("query", "cuisine", "dish_only")}
+        fallback["sort_by"] = "price"
+        if "chicken" in args.get("query", "").casefold():
+            fallback.update(query="chicken", dish_only=True)
+        if args.get("query") or args.get("cuisine"):
+            other = await self.call("search_restaurants", quantity=quantity, limit=3, **fallback)
+        else:
+            other = result
+        if other["restaurants"]:
+            r = other["restaurants"][0]
+            d = r["matching_dishes"][0]
+            context["offer"] = dict(dish_id=d["id"], quantity=quantity, **rules)
+            context["expires"] = db.now() + 300
+            self.memory(context)
+            return "alternative", (
+                f"{reason} I found {quantity} × {d['name']} at {r['name']} "
+                f"for ₹{quantity*d['price']}. Would you like to preview this alternative?"
+            )
+
+        self.memory(context)
+        shortage = other.get("unavailable") or {}
+        floor, cap = shortage.get("minimum_total"), shortage.get("max_total")
+        if floor is not None and cap is not None and floor > cap:
+            portions = "one portion" if quantity == 1 else f"{quantity} portions"
+            reason += (f" With your other restrictions, {portions} would cost at least "
+                       f"₹{floor}, above your ₹{cap} limit.")
+        if quantity > 1:
+            return "alternative", reason + " Which dish and portion count should I check next?"
+        return "alternative", reason + " Your cart is unchanged."
+
     async def turn(self,raw):
         t=intent.normalize(raw)
         yes=YES.fullmatch(t)
         pending,mem=self.state(not yes)
+        if mem.get("offer") and (not yes or pending):
+            mem.pop("offer")
+            mem.pop("expires", None)
+            self.memory(mem)
         if yes and mem.get("offer") and not pending:
             self.memory({})
+            if mem.get("expires", 0) <= db.now():
+                return "clarify","That suggestion has expired. What should I look for now?"
             await self.call("add_to_cart",**mem["offer"])
             return await self.preview("Here’s the alternative. ")
         if yes:
@@ -141,7 +192,7 @@ class Agent:
             current=await self.call("view_cart")
             lines=current["items"]
             if not lines:
-                if qty: self.memory({"quantity":qty})
+                if qty: self.memory({"quantity":qty, "limits":mem.get("limits",{})})
                 return "clarify","Which dish should I use for that request?"
             targets=[d for d in lines if any(w in t.split() for w in d["name"].lower().split() if len(w)>3)]
             if len(lines)>1 and len(targets)!=1:
@@ -184,14 +235,19 @@ class Agent:
             return await self.preview(hinglish=hi)
         if re.search(r"\b(?:pizza|burger|sushi|pasta|sandwich|coffee|ice cream|tea|pizza|steak)\b",t):
             return "alternative","I couldn’t find that on the menu. Would you like a different dish?"
-        if mem.get("limits"):
-            for field,limit in mem["limits"].items(): args.setdefault(field,limit)
-            rules=intent.constraints(args)
-        if (not args or (mem.get("limits") and args==mem["limits"])) and not direct and not re.search(r"\b(lunch|dinner|breakfast|snack|recommend|surprise me)\b",t):
+        if not args and not direct and not re.search(r"\b(lunch|dinner|breakfast|snack|recommend|surprise me)\b",t):
             args=await intent.interpret(raw)
             if not args:
-                if qty: self.memory({"quantity":qty})
+                if qty: self.memory({"quantity":qty, "limits":mem.get("limits",{})})
                 return "clarify","What dish, cuisine or budget would you prefer?"
+        # A new explicit amount can replace the requested amount. Saved profile
+        # limits are always applied independently inside the commerce service.
+        previous = mem.get("limits", {})
+        for field,limit in previous.items():
+            args.setdefault(field,limit)
+        if previous.get("exclude_allergens"):
+            args["exclude_allergens"] = sorted(set(previous["exclude_allergens"]).union(args["exclude_allergens"]))
+        rules=intent.constraints(args)
         qty=qty or mem.get("quantity",1)
         self.memory({})
         if direct:
@@ -203,22 +259,14 @@ class Agent:
             current=await self.call("view_cart")
             if current["restaurant"]:
                 args["restaurant_id"]=current["restaurant"]["id"]
+        if args.get("query") in intent.FOOD:
+            args["dish_only"] = True
         results=await self.call("search_restaurants",quantity=qty,**args)
         choices=[(r,d) for r in results["restaurants"] for d in r["matching_dishes"]
-                 if not args.get("query") or args["query"] in d["name"].lower() or args["query"]==r["name"].lower()]
+                 if not args.get("query") or args["query"].casefold() in d["name"].casefold()
+                 or args["query"].casefold()==r["name"].casefold()]
         if not choices:
-            # Offer one alternative, with its own consent turn. Never add a substitute silently.
-            fallback={k:v for k,v in args.items() if k not in ("query","cuisine","restaurant_id")}
-            fallback["sort_by"]="price"
-            if "chicken" in args.get("query",""):
-                fallback["query"]="chicken"
-            other=await self.call("search_restaurants",quantity=qty,limit=3,**fallback)
-            if other["restaurants"]:
-                r=other["restaurants"][0]
-                d=r["matching_dishes"][0]
-                self.memory({"offer":dict(dish_id=d["id"],quantity=qty,**rules),"limits":rules})
-                return "alternative",f"No exact match at an open kitchen within your limits. Would you like to preview {qty} × {d['name']} from {r['name']} for ₹{qty*d['price']} instead?"
-            return "alternative","Nothing matches your quantity and limits. Would you like to try fewer portions or another dish?"
+            return await self.unavailable(args,qty,rules,results)
         r,d=choices[0]
         await self.call("add_to_cart",dish_id=d["id"],restaurant_id=r["id"],quantity=qty,**rules)
         return await self.preview(hinglish=hi)

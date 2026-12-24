@@ -10,22 +10,36 @@ test_isolation (tests.test_commerce.TestCommerce.test_isolation) ... ok
 test_lifecycle (tests.test_commerce.TestCommerce.test_lifecycle) ... ok
 test_nearby_eta (tests.test_commerce.TestCommerce.test_nearby_eta) ... ok
 test_price_and_availability_rechecked (tests.test_commerce.TestCommerce.test_price_and_availability_rechecked) ... ok
+test_price_floor_never_includes_allergen_or_diet_conflict (tests.test_commerce.TestCommerce.test_price_floor_never_includes_allergen_or_diet_conflict) ... ok
+test_search_distinguishes_absent_from_budget_filtered (tests.test_commerce.TestCommerce.test_search_distinguishes_absent_from_budget_filtered) ... ok
 test_second_yes (tests.test_commerce.TestCommerce.test_second_yes) ... ok
 test_seed_filter (tests.test_commerce.TestCommerce.test_seed_filter) ... ok
 test_stale_after_edit_even_if_undone (tests.test_commerce.TestCommerce.test_stale_after_edit_even_if_undone) ... ok
 test_total_across_lines_and_quantities (tests.test_commerce.TestCommerce.test_total_across_lines_and_quantities) ... ok
 test_ambiguous_quantity_then_dish (tests.test_http.Http.test_ambiguous_quantity_then_dish) ... ok
+test_ambiguous_reply_cannot_accept_stale_offer (tests.test_http.Http.test_ambiguous_reply_cannot_accept_stale_offer) ... ok
+test_biryani_and_dessert_positive_controls (tests.test_http.Http.test_biryani_and_dessert_positive_controls) ... ok
 test_chat_approval (tests.test_http.Http.test_chat_approval) ... ok
 test_chat_high (tests.test_http.Http.test_chat_high) ... ok
 test_chat_hinglish (tests.test_http.Http.test_chat_hinglish) ... ok
 test_chat_swap (tests.test_http.Http.test_chat_swap) ... ok
+test_expired_suggestion_cannot_be_accepted (tests.test_http.Http.test_expired_suggestion_cannot_be_accepted) ... ok
 test_group_scope (tests.test_http.Http.test_group_scope) ... ok
+test_impossible_office_order_protects_cap (tests.test_http.Http.test_impossible_office_order_protects_cap) ... ok
+test_missing_dessert_keeps_limit_on_next_dish (tests.test_http.Http.test_missing_dessert_keeps_limit_on_next_dish) ... ok
+test_missing_single_serving_explains_minimum (tests.test_http.Http.test_missing_single_serving_explains_minimum) ... ok
 test_missing_token_and_bad_input (tests.test_http.Http.test_missing_token_and_bad_input) ... ok
 test_signup_login_logout (tests.test_http.Http.test_signup_login_logout) ... ok
 test_specific_alternative_has_two_separate_steps (tests.test_http.Http.test_specific_alternative_has_two_separate_steps) ... ok
 test_sse_final_event (tests.test_http.Http.test_sse_final_event) ... ok
+test_unavailable_dish_keeps_serving_count_on_replacement (tests.test_http.Http.test_unavailable_dish_keeps_serving_count_on_replacement) ... ok
+test_batch_checks_launcher_on_windows (tests.test_windows_setup.WindowsStartup.test_batch_checks_launcher_on_windows) ... skipped 'Requires Windows cmd.exe'
+test_discovery_only_mode_does_not_install_or_launch (tests.test_windows_setup.WindowsStartup.test_discovery_only_mode_does_not_install_or_launch) ... ok
+test_existing_incompatible_environment_is_preserved (tests.test_windows_setup.WindowsStartup.test_existing_incompatible_environment_is_preserved) ... ok
+test_supported_minor_versions (tests.test_windows_setup.WindowsStartup.test_supported_minor_versions) ... ok
+test_version_probe_rejects_314_before_package_setup (tests.test_windows_setup.WindowsStartup.test_version_probe_rejects_314_before_package_setup) ... ok
 
 ----------------------------------------------------------------------
-Ran 26 tests in 14.044s
+Ran 40 tests in 19.313s
 
-OK
+OK (skipped=1)

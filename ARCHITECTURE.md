@@ -73,6 +73,10 @@ An external MCP client must obtain a real human yes. The server can prove the se
 - The importer discards restaurant descriptions, including the eight adversarial ones. Names are data, escaped at render time. The optional language model receives the user's message alone and can suggest a search keyword. Its response is validated. It cannot call checkout, modify the profile or override a rule.
 - Group links use a high-entropy capability in a URL fragment. Participants must also have a session. They see eligible menu items and can add to the host's existing kitchen. Both profiles are checked for additions. Host details, totals, addresses, approvals and orders are not exposed to participants. Replacing, revoking, clearing or completing the cart ends the link.
 
+## When a search finds no orderable dish
+
+The search tool can match dish names alone, preventing a restaurant name from being mistaken for a menu item. An empty result includes a city, whether the query matched an open menu before filters, the effective cap and an optional minimum at the requested quantity. The minimum is calculated only for dishes meeting every other restriction. The tool never returns a blocked dish as selectable. Chat preserves the requested quantity and limits for a replacement. Suggestions expire after five minutes and a changed cart or intervening reply invalidates the offer. Preview and placement remain separate steps.
+
 ## Trade-offs and operating limits
 
 | Choice | Benefit | Limit and next step |

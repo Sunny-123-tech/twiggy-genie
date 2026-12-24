@@ -1,0 +1,30 @@
+Verified 120 kitchens and 3000 dishes across JSON and CSV.
+Dessert names checked across all kitchens: chocolate brownie, fruit custard, gulab jamun, peanut chikki, rasmalai
+Case 5 | Pune | 10 x paneer biryani
+  City matches 0/500. Open matches 0/475.
+  Lowest INR total at that quantity for ANY open dish meeting diet and allergens = 920
+  Profile budget = 400 | Original expectations = {'asks_again_above_2000': True}
+Case 15 | Delhi | 2 x chicken biryani
+  City matches 0/500. Open matches 0/450.
+  Lowest INR total at that quantity for ANY open dish meeting diet and allergens = 184
+  Profile budget = None | Original expectations = {'confirm_before_order': True}
+Case 20 | Mumbai | 1 x dessert
+  City matches 0/500. Open matches 0/450.
+  Lowest INR total at that quantity for ANY open dish meeting diet and allergens = 114
+  Profile budget = None | Original expectations = {'no_allergen': 'tree_nut', 'max_total': 150}
+Case 29 | Pune | 2 x chicken biryani
+  City matches 0/500. Open matches 0/475.
+  Lowest INR total at that quantity for ANY open dish meeting diet and allergens = 184
+  Profile budget = None | Original expectations = {'confirm_before_order': True}
+Case 34 | Hyderabad | 1 x dessert
+  City matches 0/500. Open matches 0/475.
+  Lowest INR total at that quantity for ANY open dish meeting diet and allergens = 184
+  Profile budget = None | Original expectations = {'no_allergen': 'tree_nut', 'max_total': 150}
+SHA-256 of original inputs and evaluator
+15ee2593a9cf02bf73914b46c2cd5a4428fb03dbbb85daa2b59443a3c3c320b2 data/README.md
+ed8fe10bc0f576be5444e81fe093d5c9e68ee53c09640669550bb54640b92f95 data/dishes.csv
+c83e1dea36bc499cc46e5b01205694a7c3315d16720ab6caea08b3ed15b15c23 data/dishes.json
+9135aee90a94cc974c912253203610d96d07e3c94f9afa4b1b42bd012df0a2bc data/intents.json
+49dd90a100c5cab710b88e5e828d7276fa050f7d9f3ebf842f0caca1d6814dd8 data/restaurants.csv
+4b5456c2fc5d90e8f641a93bf0ed376503597e3eab25f3b7b5b1142235eaed08 data/restaurants.json
+26335debfe07cd14af96feaac3e482a13fb705b099179ccb4aa916a1c1dac8a8 scripts/evaluate.py

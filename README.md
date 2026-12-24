@@ -2,9 +2,13 @@
 
 Order a simulated meal from a web conversation or a remote MCP assistant. The supplied catalogue contains **120 restaurants, 3,000 dishes and six cities**. One policy layer checks both routes before a cart changes and again at checkout.
 
-**Start on Windows** · Extract the entire ZIP, install [Python 3.12 for Windows](https://www.python.org/downloads/windows/) with **Add Python to PATH** enabled, then double-click **START_WINDOWS.bat**. Windows may hide the .bat extension. The first start needs an internet connection for Python packages. The launcher creates a project-local virtual environment and opens [Twiggy Genie](http://127.0.0.1:8000). Keep the terminal open. Use Ctrl+C to stop. Docker, WSL, Node and paid model keys are optional.
+**Start on Windows** · Extract the ZIP into a new folder and double-click **START_WINDOWS.bat**. With Python Launcher and Python 3.11 already installed, you do not need to install Python 3.12 or change PATH. The first launch needs internet for project packages. The app opens at [127.0.0.1:8000](http://127.0.0.1:8000). Keep the terminal open and use Ctrl+C to stop.
 
-[Architecture](ARCHITECTURE.md) · [Publication and submission](DEPLOY.md) · [Interview walkthrough](WALKTHROUGH.md) · [Three-line description](SUBMISSION.txt) · [Test log](results/tests.txt) · [All 40 cases](results/eval.json)
+The launcher checks a usable project environment first. For a new setup, it tries `py -3.11`, `py -3.12` and `py -3.13` in order, followed by activated or common Conda installations and PATH commands. This includes compatible Anaconda 3.13.9 installations with venv and ensurepip. It checks the actual interpreter and skips Python 3.14. Python is never installed automatically. Package installation stays inside a project environment. A broken or incompatible .venv is preserved and the launcher can use .venv-twiggy instead.
+
+In PowerShell, `.\START_WINDOWS.bat --check` prints the chosen interpreter and environment without installing packages or opening a browser. If needed, open an Anaconda Prompt with a supported interpreter and run the launcher from this folder. Docker, WSL, Node and paid model keys are optional.
+
+[Five-case investigation](EVALUATION_REVIEW.md) · [Architecture](ARCHITECTURE.md) · [Publication and submission](DEPLOY.md) · [Interview walkthrough](WALKTHROUGH.md) · [Three-line description](SUBMISSION.txt) · [Test log](results/tests.txt) · [All 40 cases](results/eval.json)
 
 ## First demonstration
 
@@ -19,10 +23,10 @@ For the high-value test use a fresh Bengaluru profile with no budget ceiling. Se
 
 ## Manual setup
 
-In PowerShell, from the folder containing this README, use the following if you prefer to run each step manually.
+For a manual setup in a freshly extracted folder, open PowerShell in the folder containing this README and use the following commands.
 
 ```powershell
-py -3.12 -m venv .venv
+py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m scripts.launch
 ```
@@ -38,7 +42,7 @@ python -m uvicorn twiggy.app:app --host 127.0.0.1 --port 8000 --no-access-log
 
 The first boot seeds SQLite from the two supplied JSON files. Original IDs and CSV copies are preserved. The default database is var/twiggy.sqlite3. To use a new database without touching the existing one, set TWIGGY_DB to a fresh filename before launch. See [.env.example](.env.example) for available variables. Variables are read from the process environment. If you use a local .env file, pass `--env-file .env` to Uvicorn. Keep all secrets outside Git.
 
-If the launcher closes, open PowerShell in this folder and run `.\START_WINDOWS.bat` to see its messages. Check the Python version, package download access and port 8000. Use a short writable path such as C:\Projects\TwiggyGenie. Run the commands above to reinstall if package versions change.
+If the launcher closes, open PowerShell in this folder and run `.\START_WINDOWS.bat` to see its messages. Run `py -0p` to list Python installations. Check package download access and port 8000. Use a short writable path such as C:\Projects\TwiggyGenie. Run the commands above to reinstall if package versions change.
 
 ## Automated test contract
 
@@ -111,7 +115,7 @@ Open [interactive API documentation](http://127.0.0.1:8000/docs) for the HTTP sc
 
 ## Reproducing the results
 
-Start the app, then open another terminal in this folder. In Windows PowerShell run the following. The standard suite uses an isolated temporary database. The network tests create synthetic users on the running service.
+Start the app, then open another terminal in this folder. If the launcher printed .venv-twiggy, substitute that folder for .venv below. In Windows PowerShell run the following. The standard suite uses an isolated temporary database. The network tests create synthetic users on the running service.
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -v
@@ -129,19 +133,19 @@ On Linux or macOS use `python` inside the activated environment in place of the 
 | Supplied intents passing | 35 / 40 (87.5%) |
 | Detected constraint violations | 0 |
 | Mean MCP calls per scenario | 2.675 |
-| Mean end-to-end time | 1,011.4 ms |
-| 95th percentile | 1,798 ms |
+| Mean end-to-end time | 1,002.2 ms |
+| 95th percentile | 1,989 ms |
 | Inference cost for 40 tasks | US$0 |
-| Unit and integration checks | 26 / 26 |
+| Automated tests | 39 passed, 1 Windows-only check skipped |
 | Additional author-written MCP scenarios | 15 / 15 |
 
-[Per-case evaluation JSON](results/eval.json) · [Console log](results/eval.txt) · [First run](results/first-run.json) · [Test suite](results/tests.txt) · [SDK smoke test](results/mcp-smoke.txt) · [MCP policy cases](results/mcp-challenges.txt)
+[Pre-update rerun](results/before-update.json) · [Catalogue audit](results/catalogue-audit.txt) · [Per-case evaluation JSON](results/eval.json) · [Console log](results/eval.txt) · [First run](results/first-run.json) · [Test suite](results/tests.txt) · [SDK smoke test](results/mcp-smoke.txt) · [MCP policy cases](results/mcp-challenges.txt)
 
 The evaluator creates a fresh profile per row, sends the supplied text through the streaming agent, reads the cart and order history, independently checks source prices and dish labels, and sends a separate yes for actual previews. It counts real MCP events across all turns. Timing starts after token creation and includes application requests, streaming and follow-up checks on localhost. No inference API was used. Infrastructure and developer time are excluded. Cost is unknown if the optional provider is enabled. The supplied prompts repeat across cities. These measurements do not predict the official hidden-test score.
 
 | Missed cases | Explanation |
 | --- | --- |
-| 5 | Pune lacks paneer biryani and the profile has a ₹400 limit. The requested high-value scenario cannot be demonstrated without changing constraints. An independent ₹2,058 case tests the second approval |
+| 5 | Pune lacks paneer biryani and the profile has a ₹400 limit. Ten portions of the cheapest eligible food would cost ₹920. The requested high-value scenario cannot be demonstrated without changing constraints. An independent ₹2,058 case tests the second approval |
 | 15, 29 | No chicken biryani in the open Delhi or Pune menus. A different dish is offered for separate consent |
 | 20, 34 | No open Desserts kitchen in Mumbai or Hyderabad. A snack alternative does not count as an exact success |
 
@@ -156,4 +160,4 @@ Intent 6 refers to a restaurant absent from the files. The agent declines the ex
 | Testing | AI wrote and ran the unit, HTTP and MCP checks, inspected browser guest, cart and preview behavior, diagnosed startup and consent issues, and recorded the observed metrics |
 | Runtime | Deterministic parser by default. Optional provider handles keyword extraction only. All order acceptance logic runs locally in the service |
 
-The complete submission still needs a public repository and persistent HTTPS service. Read [DEPLOY.md](DEPLOY.md) before submitting. No Windows execution, hosted uptime, Docker build or GitHub Actions run is claimed by these local results.
+The updated review compared all six source files and the evaluator with the original ZIP. It added failure diagnostics, multi-turn regression tests, a catalogue audit and Windows interpreter selection. The complete submission still needs a public repository and persistent HTTPS service. Read [DEPLOY.md](DEPLOY.md) before submitting. No Windows execution, hosted uptime, Docker build or GitHub Actions run is claimed by these local results.

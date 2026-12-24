@@ -102,7 +102,7 @@ def profile_of(c,uid):
     return Profile.model_validate_json(c.execute("SELECT profile FROM users WHERE id=?",(uid,)).fetchone()[0])
 
 def invalidate(c,uid):
-    c.execute("UPDATE users SET revision=revision+1 WHERE id=?",(uid,))
+    c.execute("UPDATE users SET revision=revision+1,memory='{}' WHERE id=?",(uid,))
     c.execute("DELETE FROM previews WHERE uid=?",(uid,))
     c.execute("DELETE FROM pending WHERE uid=?",(uid,))
 
