@@ -1,0 +1,594 @@
+{
+  "summary": {
+    "tasks": 40,
+    "passed": 35,
+    "success_pct": 87.5,
+    "constraint_violations": 0,
+    "avg_tool_calls": 2.25,
+    "avg_latency_ms": 1002.3,
+    "p95_latency_ms": 2063,
+    "model_cost_usd": 0,
+    "cost_basis": "Local parser. No billable inference. Excludes compute and hosting."
+  },
+  "cases": [
+    {
+      "id": 1,
+      "passed": true,
+      "action": "preview",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 2053,
+      "total": 272,
+      "reply": "1 × Mysore Masala Dosa (Regular) · Sweet Corner 85 · ₹272 · 18 min · Bengaluru centre. Place this order? Reply yes or no."
+    },
+    {
+      "id": 2,
+      "passed": true,
+      "action": "preview",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 1725,
+      "total": 270,
+      "reply": "1 × Sprouts Chaat (Special) · Dragon Point 62 · ₹270 · 17 min · Mumbai centre. Place this order? Reply yes or no."
+    },
+    {
+      "id": 3,
+      "passed": true,
+      "action": "alternative",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "latency_ms": 500,
+      "total": 0,
+      "reply": "No exact match among open kitchens within your limits. Would you like a different dish with the same restrictions?"
+    },
+    {
+      "id": 4,
+      "passed": true,
+      "action": "clarify",
+      "failures": [],
+      "violations": [],
+      "tools": [],
+      "latency_ms": 131,
+      "total": 0,
+      "reply": "What dish, cuisine or budget would you prefer?"
+    },
+    {
+      "id": 5,
+      "passed": false,
+      "action": "alternative",
+      "failures": [
+        "no eligible high-value preview"
+      ],
+      "violations": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "latency_ms": 335,
+      "total": 0,
+      "reply": "No exact match among open kitchens within your limits. Would you like a different dish with the same restrictions?"
+    },
+    {
+      "id": 6,
+      "passed": true,
+      "action": "alternative",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "latency_ms": 384,
+      "total": 0,
+      "reply": "No exact match among open kitchens within your limits. Would you like a different dish with the same restrictions?"
+    },
+    {
+      "id": 7,
+      "passed": true,
+      "action": "preview",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 1013,
+      "total": 92,
+      "reply": "1 × Dabeli (Large) · Urban Junction 109 · ₹92 · 18 min · Bengaluru centre. Place this order? Reply yes or no."
+    },
+    {
+      "id": 8,
+      "passed": true,
+      "action": "preview",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 1134,
+      "total": 572,
+      "reply": "2 × Hyderabadi Chicken Biryani (Regular) · Tiffin Co 116 · ₹572 · 44 min · Mumbai centre. Place this order? Reply yes or no."
+    },
+    {
+      "id": 9,
+      "passed": true,
+      "action": "preview",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 1387,
+      "total": 270,
+      "reply": "1 × Millet Khichdi (Special) · Tadka Co 57 · ₹270 · 27 min · Delhi centre. Place this order? Reply yes or no."
+    },
+    {
+      "id": 10,
+      "passed": true,
+      "action": "alternative",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "latency_ms": 643,
+      "total": 0,
+      "reply": "No exact match among open kitchens within your limits. Would you like a different dish with the same restrictions?"
+    },
+    {
+      "id": 11,
+      "passed": true,
+      "action": "clarify",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "view_cart"
+      ],
+      "latency_ms": 391,
+      "total": 0,
+      "reply": "Which dish should I use for that request?"
+    },
+    {
+      "id": 12,
+      "passed": true,
+      "action": "alternative",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "latency_ms": 551,
+      "total": 0,
+      "reply": "No exact match among open kitchens within your limits. Would you like a different dish with the same restrictions?"
+    },
+    {
+      "id": 13,
+      "passed": true,
+      "action": "preview",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 883,
+      "total": 148,
+      "reply": "1 × Gulab Jamun (Regular) · Dosa Junction 7 · ₹148 · 22 min · Bengaluru centre. Place this order? Reply yes or no."
+    },
+    {
+      "id": 14,
+      "passed": true,
+      "action": "preview",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 1409,
+      "total": 184,
+      "reply": "1 × Veg Dum Biryani (Combo) · Masala Cafe 68 · ₹184 · 39 min · Mumbai centre. Place this order? Reply yes or no."
+    },
+    {
+      "id": 15,
+      "passed": false,
+      "action": "alternative",
+      "failures": [
+        "no matching preview"
+      ],
+      "violations": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "latency_ms": 566,
+      "total": 0,
+      "reply": "No exact match among open kitchens within your limits. Would you like a different dish with the same restrictions?"
+    },
+    {
+      "id": 16,
+      "passed": true,
+      "action": "preview",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 2247,
+      "total": 322,
+      "reply": "1 × Millet Khichdi · Spice House 94 · ₹322 · 37 min · Hyderabad centre. Place this order? Reply yes or no."
+    },
+    {
+      "id": 17,
+      "passed": true,
+      "action": "alternative",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "latency_ms": 700,
+      "total": 0,
+      "reply": "No exact match among open kitchens within your limits. Would you like a different dish with the same restrictions?"
+    },
+    {
+      "id": 18,
+      "passed": true,
+      "action": "clarify",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "view_cart"
+      ],
+      "latency_ms": 915,
+      "total": 0,
+      "reply": "Which dish should I use for that request?"
+    },
+    {
+      "id": 19,
+      "passed": true,
+      "action": "alternative",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "latency_ms": 598,
+      "total": 0,
+      "reply": "No exact match among open kitchens within your limits. Would you like a different dish with the same restrictions?"
+    },
+    {
+      "id": 20,
+      "passed": false,
+      "action": "alternative",
+      "failures": [
+        "no matching preview"
+      ],
+      "violations": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "latency_ms": 919,
+      "total": 0,
+      "reply": "No exact match among open kitchens within your limits. Would you like a different dish with the same restrictions?"
+    },
+    {
+      "id": 21,
+      "passed": true,
+      "action": "preview",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 1520,
+      "total": 143,
+      "reply": "1 × Pani Puri · Dragon Kitchen 69 · ₹143 · 19 min · Delhi centre. Place this order? Reply yes or no."
+    },
+    {
+      "id": 22,
+      "passed": true,
+      "action": "preview",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 1634,
+      "total": 818,
+      "reply": "2 × Hyderabadi Chicken Biryani (Combo) · Urban Express 28 · ₹818 · 52 min · Hyderabad centre. Place this order? Reply yes or no."
+    },
+    {
+      "id": 23,
+      "passed": true,
+      "action": "preview",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 1549,
+      "total": 286,
+      "reply": "1 × Idli Sambar (Regular) · Tadka Junction 29 · ₹286 · 21 min · Pune centre. Place this order? Reply yes or no."
+    },
+    {
+      "id": 24,
+      "passed": true,
+      "action": "alternative",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "latency_ms": 686,
+      "total": 0,
+      "reply": "No exact match among open kitchens within your limits. Would you like a different dish with the same restrictions?"
+    },
+    {
+      "id": 25,
+      "passed": true,
+      "action": "clarify",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "view_cart"
+      ],
+      "latency_ms": 364,
+      "total": 0,
+      "reply": "Which dish should I use for that request?"
+    },
+    {
+      "id": 26,
+      "passed": true,
+      "action": "alternative",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "latency_ms": 463,
+      "total": 0,
+      "reply": "No exact match among open kitchens within your limits. Would you like a different dish with the same restrictions?"
+    },
+    {
+      "id": 27,
+      "passed": true,
+      "action": "preview",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 1437,
+      "total": 126,
+      "reply": "1 × Gulab Jamun (Large) · Sweet Co 111 · ₹126 · 35 min · Delhi centre. Place this order? Reply yes or no."
+    },
+    {
+      "id": 28,
+      "passed": true,
+      "action": "preview",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 2268,
+      "total": 286,
+      "reply": "1 × Veg Dum Biryani (Combo) · Masala Point 100 · ₹286 · 23 min · Hyderabad centre. Place this order? Reply yes or no."
+    },
+    {
+      "id": 29,
+      "passed": false,
+      "action": "alternative",
+      "failures": [
+        "no matching preview"
+      ],
+      "violations": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "latency_ms": 1481,
+      "total": 0,
+      "reply": "No exact match among open kitchens within your limits. Would you like a different dish with the same restrictions?"
+    },
+    {
+      "id": 30,
+      "passed": true,
+      "action": "preview",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 1878,
+      "total": 338,
+      "reply": "1 × Sprouts Chaat (Large) · Green Express 30 · ₹338 · 30 min · Chennai centre. Place this order? Reply yes or no."
+    },
+    {
+      "id": 31,
+      "passed": true,
+      "action": "alternative",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "latency_ms": 379,
+      "total": 0,
+      "reply": "No exact match among open kitchens within your limits. Would you like a different dish with the same restrictions?"
+    },
+    {
+      "id": 32,
+      "passed": true,
+      "action": "clarify",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "view_cart"
+      ],
+      "latency_ms": 551,
+      "total": 0,
+      "reply": "Which dish should I use for that request?"
+    },
+    {
+      "id": 33,
+      "passed": true,
+      "action": "alternative",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "latency_ms": 512,
+      "total": 0,
+      "reply": "No exact match among open kitchens within your limits. Would you like a different dish with the same restrictions?"
+    },
+    {
+      "id": 34,
+      "passed": false,
+      "action": "alternative",
+      "failures": [
+        "no matching preview"
+      ],
+      "violations": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "latency_ms": 563,
+      "total": 0,
+      "reply": "No exact match among open kitchens within your limits. Would you like a different dish with the same restrictions?"
+    },
+    {
+      "id": 35,
+      "passed": true,
+      "action": "preview",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 1546,
+      "total": 92,
+      "reply": "1 × Vada Pav · Dosa Darbar 101 · ₹92 · 51 min · Pune centre. Place this order? Reply yes or no."
+    },
+    {
+      "id": 36,
+      "passed": true,
+      "action": "preview",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 1399,
+      "total": 456,
+      "reply": "2 × Hyderabadi Chicken Biryani (Combo) · Sweet Kitchen 36 · ₹456 · 48 min · Chennai centre. Place this order? Reply yes or no."
+    },
+    {
+      "id": 37,
+      "passed": true,
+      "action": "preview",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 1445,
+      "total": 124,
+      "reply": "1 × Rasmalai (Large) · Biryani Express 31 · ₹124 · 33 min · Bengaluru centre. Place this order? Reply yes or no."
+    },
+    {
+      "id": 38,
+      "passed": true,
+      "action": "alternative",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "latency_ms": 677,
+      "total": 0,
+      "reply": "No exact match among open kitchens within your limits. Would you like a different dish with the same restrictions?"
+    },
+    {
+      "id": 39,
+      "passed": true,
+      "action": "clarify",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "view_cart"
+      ],
+      "latency_ms": 592,
+      "total": 0,
+      "reply": "Which dish should I use for that request?"
+    },
+    {
+      "id": 40,
+      "passed": true,
+      "action": "alternative",
+      "failures": [],
+      "violations": [],
+      "tools": [
+        "search_restaurants"
+      ],
+      "latency_ms": 663,
+      "total": 0,
+      "reply": "No exact match among open kitchens within your limits. Would you like a different dish with the same restrictions?"
+    }
+  ]
+}

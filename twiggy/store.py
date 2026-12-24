@@ -1,4 +1,4 @@
-"""SQLite storage and authentication. No password, session or confirmation secret is stored in clear."""
+"""SQLite storage and authentication. Session secrets are stored as digests."""
 import hashlib
 import hmac
 import json

@@ -1,0 +1,10 @@
+13 typed MCP tools found
+search_restaurants OK
+get_menu OK
+add_to_cart OK
+view_cart OK
+preview_order OK
+place_order OK
+track_order OK
+cancel_order OK
+Replay blocked
